@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% block title %}Scan History · Phishing URL Detection System{% endblock %}
+{% block page_heading %}Scan history{% endblock %}
+{% block content %}
+<section class="page-intro compact-intro">
+    <div>
+        <p class="eyebrow">LOCAL ACTIVITY / SEARCHABLE RECORDS</p>
+        <h2>Your scan <span>library.</span></h2>
+        <p>Search saved URLs, filter by result, review details, and download reports.</p>
+    </div>
+    <a class="primary-button intro-button" href="{{ url_for('scanner') }}">New scan</a>
+</section>
+
+{% if error %}
+    <div class="inline-alert" role="alert">{{ error }}</div>
+{% endif %}
+
+<section class="panel history-panel">
+    <form class="history-filters" action="{{ url_for('history') }}" method="get">
+        <label class="search-field">
+            <span class="visually-hidden">Search scanned URLs</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+            <input type="search" name="q" value="{{ query }}" maxlength="120" placeholder="Search scanned URLs">
+        </label>
+        <label class="category-select">
+            <span class="visually-hidden">Filter by category</span>
+            <select name="category">
+                <option value="">All categories</option>
+                {% for result_category in categories %}
+                    <option value="{{ result_category }}"{% if category == result_category %} selected{% endif %}>{{ result_category }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label class="date-filter">
+            <span class="visually-hidden">Filter by scan date</span>
+            <input type="date" name="date" value="{{ scanned_on }}">
+        </label>
+        <button class="secondary-button" type="submit">Apply filters</button>
+        {% if query or category or scanned_on %}
+            <a class="text-link clear-filter" href="{{ url_for('history') }}">Clear filters</a>
+        {% endif %}
+    </form>
+
+    <div class="history-toolbar">
+        <div><h3>Saved scans</h3><p>Showing {{ scans|length }} of {{ total }} matching record{% if total != 1 %}s{% endif %}; newest first.</p></div>
+        {% if scans %}
+            <form action="{{ url_for('clear_history') }}" method="post" data-confirm="Delete all saved scan history? This cannot be undone.">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <input type="hidden" name="confirm" value="delete_all">
+                <button class="danger-button" type="submit">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M5 7l1 14h12l1-14M9 7V4h6v3"/></svg>
+                    Clear history
+                </button>
+            </form>
+        {% endif %}
+    </div>
+
+    {% if scans %}
+        <div class="table-scroll">
+            <table class="history-table">
+                <thead>
+                    <tr><th scope="col">Date and time</th><th scope="col">Scanned URL</th><th scope="col">Category</th><th scope="col">Detected signals</th><th scope="col">Actions</th></tr>
+                </thead>
+                <tbody>
+                    {% for scan in scans %}
+                        <tr>
+                            <td class="history-date">{{ scan.scanned_at }}</td>
+                            <td class="history-url">{{ scan.url }}</td>
+                            <td><span class="status-pill status-{{ scan.status|lower|replace(' ', '-') }}">{{ scan.status }}</span></td>
+                            <td class="history-reasons">{{ scan.reasons|join(" · ") }}</td>
+                            <td>
+                                <div class="table-actions">
+                                    <a class="table-action" href="{{ url_for('scan_detail', scan_id=scan.id) }}">View</a>
+                                    <a class="table-action" href="{{ url_for('download_report', scan_id=scan.id) }}">PDF</a>
+                                    <form action="{{ url_for('delete_scan_record', scan_id=scan.id) }}" method="post" data-confirm="Delete this scan record? This cannot be undone.">
+                                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                        <button class="table-action table-delete" type="submit">Delete</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <span class="empty-icon" aria-hidden="true">⌁</span>
+            <h3>{% if query or category or scanned_on %}No matching scans{% else %}Your history is empty{% endif %}</h3>
+            <p>{% if query or category or scanned_on %}Try a different search, date, or category filter.{% else %}Scans you submit will appear here with their result and time.{% endif %}</p>
+            {% if not query and not category and not scanned_on %}
+                <a class="primary-button" href="{{ url_for('scanner') }}">Start your first scan</a>
+            {% endif %}
+        </div>
+    {% endif %}
+    {% if page_count > 1 %}
+        <nav class="pagination" aria-label="Scan history pages">
+            {% if page > 1 %}<a class="secondary-button" href="{{ url_for('history', q=query, category=category, date=scanned_on, page=page-1) }}">Previous</a>{% endif %}
+            <span>Page {{ page }} of {{ page_count }}</span>
+            {% if page < page_count %}<a class="secondary-button" href="{{ url_for('history', q=query, category=category, date=scanned_on, page=page+1) }}">Next</a>{% endif %}
+        </nav>
+    {% endif %}
+</section>
+<p class="privacy-note">Credential-like query values and URL fragments are redacted before scans are saved. The original URL is analyzed locally and is never opened.</p>
+{% endblock %}

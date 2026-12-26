@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}QR Code Scanner · Phishing URL Detection Platform{% endblock %}
+{% block page_heading %}QR code scanner{% endblock %}
+{% block content %}
+<section class="page-intro">
+    <div><p class="eyebrow">IN-MEMORY IMAGE DECODING</p><h2>Read a QR code <span>without opening it.</span></h2><p>The QR text is extracted locally, validated as a URL, and checked by the existing rule-based analyzer.</p></div>
+    <a class="secondary-button" href="{{ url_for('scanner') }}">Type a URL instead</a>
+</section>
+{% if error %}<div class="inline-alert" role="alert">{{ error }}</div>{% endif %}
+<section class="qr-page-grid">
+    <div class="panel qr-upload-panel">
+        <div class="panel-heading"><div class="panel-icon scanner-icon" aria-hidden="true">QR</div><div><h3>Upload a QR image</h3><p>Supported formats: PNG, JPG/JPEG, and WEBP, up to 4 MB.</p></div></div>
+        <form class="qr-form" action="{{ url_for('scan_qr_image') }}" method="post" enctype="multipart/form-data" data-loading-label="Reading QR image…">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <label class="upload-zone" for="qr_image">
+                <span class="upload-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v2M20 20h-2"/></svg></span>
+                <strong>Select an image containing a QR code</strong><span>Choose an image from this device</span>
+                <input id="qr_image" name="qr_image" type="file" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp" required>
+                <span class="selected-file" data-file-name>No image selected</span>
+            </label>
+            <button class="primary-button full-button" type="submit">Extract and analyze URL</button>
+        </form>
+        <div class="privacy-note"><strong>Privacy:</strong> The image is validated and decoded in memory. It is not saved, and the extracted destination is never opened.</div>
+    </div>
+    <aside class="panel qr-safety-panel"><p class="eyebrow">IMPORTANT</p><h3>QR codes hide their destination.</h3><p>Only scan codes from sources you trust. This tool shows the decoded address and checks its text; it cannot tell you what a page contains or guarantee safety.</p><ul><li>Look at the displayed host before using it elsewhere.</li><li>Never enter passwords or sign-in codes based only on a QR scan.</li><li>Bad images, unsupported formats, and non-URL content are rejected.</li></ul></aside>
+</section>
+{% endblock %}

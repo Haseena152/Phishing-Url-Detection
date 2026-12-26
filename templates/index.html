@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}URL Scanner · Phishing URL Detection System{% endblock %}
+{% block page_heading %}URL intelligence scanner{% endblock %}
+{% block content %}
+<section class="page-intro">
+    <div>
+        <p class="eyebrow">LOCAL THREAT-AWARENESS CHECK</p>
+        <h2>Inspect a link <span>before you trust it.</span></h2>
+        <p>Analyze the URL text for common warning signs. This tool never connects to the submitted address.</p>
+    </div>
+    <div class="intro-chip"><span class="live-dot"></span> PRIVATE BY DESIGN</div>
+</section>
+
+{% if error %}
+    <div class="inline-alert" role="alert">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.8 20h18.4L12 3Z"/><path d="M12 9v4M12 17h.01"/></svg>
+        <span>{{ error }}</span>
+    </div>
+{% endif %}
+
+<div class="scanner-grid">
+    <section class="panel scanner-panel">
+        <div class="panel-heading">
+            <div class="panel-icon scanner-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2"/><path d="M7 12h10M12 7v10"/></svg>
+            </div>
+            <div><h3>Analyze a website URL</h3><p>Paste a link or type a domain name.</p></div>
+        </div>
+        <form class="url-form" data-clearable data-loading-label="Analyzing URL locally…" action="{{ url_for('analyze') }}" method="post">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <label for="url">Website address</label>
+            <div class="url-entry">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.7 1.7"/><path d="M14 10.5a4.5 4.5 0 0 0-6.4 0l-3 3A4.5 4.5 0 0 0 11 19.9l1.7-1.7"/></svg>
+                <input id="url" name="url" type="text" inputmode="url" maxlength="2048"
+                       placeholder="https://example.com" autocomplete="url"
+                       value="{{ submitted_url|default('') }}" required>
+                <button class="icon-clear" type="reset" title="Clear URL" aria-label="Clear URL input">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+                </button>
+            </div>
+            <p class="field-help">A domain without a scheme is accepted and normalized locally.</p>
+            <button class="primary-button full-button" type="submit">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 20h14"/></svg>
+                Analyze URL
+            </button>
+        </form>
+
+        <div class="form-divider"><span>OR</span></div>
+
+        <form class="qr-form" data-loading-label="Reading QR image…" action="{{ url_for('scan_qr_image') }}" method="post" enctype="multipart/form-data">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <label class="upload-zone" for="qr_image">
+                <span class="upload-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v2M20 20h-2M14 20v-1"/></svg>
+                </span>
+                <strong>Scan a QR code image</strong>
+                <span>PNG, JPG, or WEBP · up to 4 MB</span>
+                <input id="qr_image" name="qr_image" type="file" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp" required>
+                <span class="selected-file" data-file-name>No image selected</span>
+            </label>
+            <button class="secondary-button full-button" type="submit">Extract and analyze QR link</button>
+            <p class="field-help">The image is processed in memory and discarded. Its URL is never opened.</p>
+        </form>
+    </section>
+
+    <aside class="scanner-aside">
+        <section class="panel signal-panel">
+            <div class="panel-heading compact-heading">
+                <div class="panel-icon blue-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M12 3 20 7v5c0 4.5-3.1 7.5-8 9-4.9-1.5-8-4.5-8-9V7l8-4Z"/><path d="M12 8v4M12 16h.01"/></svg>
+                </div>
+                <div><h3>Signals we inspect</h3><p>Simple rules, explained clearly.</p></div>
+            </div>
+            <ul class="signal-list">
+                <li>HTTPS usage and unusual URL length</li>
+                <li>Suspicious words and the @ symbol</li>
+                <li>IP-based hosts and domain hyphens</li>
+                <li>Deeply nested subdomains</li>
+            </ul>
+        </section>
+        <section class="safety-callout">
+            <span class="callout-tag">SAFETY NOTE</span>
+            <h3>A scan is not a guarantee.</h3>
+            <p>Legitimate sites can trigger rules, and phishing links can look normal. Verify important links through a trusted channel.</p>
+            <a href="{{ url_for('awareness') }}">Explore safety guidance <span aria-hidden="true">→</span></a>
+        </section>
+    </aside>
+</div>
+{% endblock %}

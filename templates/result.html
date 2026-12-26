@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}Scan Details · Phishing URL Detection System{% endblock %}
+{% block page_heading %}Scan details{% endblock %}
+{% block content %}
+<div class="detail-back-row">
+    <a class="back-link" href="{{ url_for('history') }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6M9 12h12"/></svg>
+        Back to scan history
+    </a>
+    <span class="record-id">SCAN RECORD {{ scan.id }}</span>
+</div>
+
+<section class="result-banner result-{{ scan.status|lower|replace(' ', '-') }}">
+    <div class="result-banner-icon" aria-hidden="true">
+        {% if scan.status == "Safe-looking" %}
+            <svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg>
+        {% elif scan.status == "Suspicious" %}
+            <svg viewBox="0 0 24 24"><path d="M12 3 2.8 20h18.4L12 3Z"/><path d="M12 9v4M12 17h.01"/></svg>
+        {% else %}
+            <svg viewBox="0 0 24 24"><path d="M12 3 20 7v5c0 4.5-3.1 7.5-8 9-4.9-1.5-8-4.5-8-9V7l8-4Z"/><path d="M12 8v4M12 16h.01"/></svg>
+        {% endif %}
+    </div>
+    <div class="result-banner-copy">
+        <p class="eyebrow">RULE-BASED ASSESSMENT</p>
+        <h2 class="result-status">{{ scan.status }}</h2>
+        <p>This category is an estimate based on URL text only, not a guarantee about the website.</p>
+    </div>
+    <div class="result-banner-date"><span>SCANNED</span><strong>{{ scan.scanned_at }}</strong></div>
+</section>
+
+<section class="panel detail-url-panel">
+    <div class="detail-section-heading">
+        <div><p class="eyebrow">ANALYZED ADDRESS</p><h3>Submitted URL</h3></div>
+        <button class="secondary-button copy-result-button" type="button" data-copy-result>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>
+            Copy scan summary
+        </button>
+    </div>
+    <p class="detail-url-text" data-scan-url>{{ scan.url }}</p>
+    <p class="privacy-note">Sensitive query values, URL user information, and fragments are redacted or omitted in saved records.</p>
+    <span class="copy-feedback" data-copy-feedback aria-live="polite"></span>
+</section>
+
+<div class="detail-columns">
+    <section class="panel detail-reasons-panel">
+        <div class="detail-section-heading">
+            <div><p class="eyebrow">WHY THIS CATEGORY</p><h3>Detected characteristics</h3></div>
+            <span class="detail-count">{{ details|length }} finding{% if details|length != 1 %}s{% endif %}</span>
+        </div>
+        <div class="finding-list">
+            {% for detail in details %}
+                <article class="finding-item">
+                    <span class="finding-index">{{ "%02d"|format(loop.index) }}</span>
+                    <div><h4 class="finding-reason">{{ detail.reason }}</h4><p>{{ detail.explanation }}</p></div>
+                </article>
+            {% endfor %}
+        </div>
+    </section>
+
+    <aside class="panel recommendations-panel">
+        <p class="eyebrow">SUGGESTED NEXT STEPS</p>
+        <h3>Stay in control</h3>
+        <ul class="recommendation-list">
+            {% for recommendation in recommendations %}
+                <li><span aria-hidden="true">✓</span>{{ recommendation }}</li>
+            {% endfor %}
+        </ul>
+        <div class="report-actions">
+            <a class="primary-button full-button" href="{{ url_for('download_report', scan_id=scan.id) }}">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 20h14"/></svg>
+                Download PDF report
+            </a>
+            <a class="secondary-button full-button" href="{{ url_for('scanner') }}">Scan another URL</a>
+            <form action="{{ url_for('delete_scan_record', scan_id=scan.id) }}" method="post" data-confirm="Delete this scan record? This cannot be undone.">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button class="danger-button full-button" type="submit">Delete this scan</button>
+            </form>
+        </div>
+    </aside>
+</div>
+{% if threat_intelligence_configured %}
+<section class="panel external-lookup-panel">
+    <div><p class="eyebrow">OPTIONAL THIRD-PARTY CHECK</p><h3>Look up an existing VirusTotal report</h3><p>Only proceed if you agree to disclose this saved URL to VirusTotal. The application will check for an existing report and will not submit a new scan. Provider results are not a safety guarantee.</p></div>
+    <form action="{{ url_for('check_threat_intelligence', scan_id=scan.id) }}" method="post" data-confirm="Send this stored URL to VirusTotal for an existing-report lookup?">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <label class="consent-label"><input type="checkbox" name="external_consent" value="yes" required> I consent to sending this URL to VirusTotal.</label>
+        <button class="secondary-button" type="submit">Check existing report</button>
+    </form>
+</section>
+{% endif %}
+<p class="important-note"><strong>Remember:</strong> “Safe-looking” does not guarantee safety. These checks do not visit the page or check reputation, DNS, certificates, or live threat intelligence.</p>
+{% endblock %}

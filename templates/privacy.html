@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Privacy Policy · Phishing URL Detection Platform{% endblock %}
+{% block page_heading %}Privacy policy{% endblock %}
+{% block content %}
+<section class="page-intro"><div><p class="eyebrow">DATA USE &amp; USER CONTROL</p><h2>Privacy by <span>default.</span></h2><p>This page describes how this application handles URL scans. A public deployment operator must also publish any hosting-provider privacy terms that apply.</p></div></section>
+<div class="privacy-policy-grid">
+    <article class="panel policy-card"><h3>Local URL processing</h3><p>Submitted URLs are parsed and analyzed by the local rules. The application does not open the URL, resolve its host, fetch its page, or execute content from it.</p></article>
+    <article class="panel policy-card"><h3>Private browser history</h3><p>Saved scans are assigned to a random browser identity in a signed, HTTP-only cookie and filtered by that identity on dashboard, history, detail, and PDF routes. There are no user accounts. Clearing browser cookies creates a new identity and makes its previous history inaccessible from that browser.</p></article>
+    <article class="panel policy-card"><h3>Minimized saved URLs</h3><p>Before saving, URL user information and fragments are removed, and values for query keys likely to contain credentials or personal data are redacted. Other URL path and query text may remain. Avoid scanning links containing private information.</p></article>
+    <article class="panel policy-card"><h3>Deletion and retention</h3><p>You can delete an individual record or clear your browser-scoped history from the history page. Hosting administrators may retain database backups and infrastructure logs according to their own retention policy.</p></article>
+    <article class="panel policy-card"><h3>Optional VirusTotal lookup</h3><p>No URL is sent externally by default. If configured, a lookup occurs only after you explicitly consent on a scan detail page. The app queries an existing report and does not request a new scan. VirusTotal's terms and retention policies also apply.</p></article>
+    <article class="panel policy-card"><h3>Cookies and security</h3><p>A signed session cookie supports CSRF protection and private browser-scoped records. Production configuration enables secure, HTTP-only, same-site cookies and HTTPS-only security headers. This project does not ask visitors for passwords or payment details.</p></article>
+</div>
+<p class="important-note">Do not use this educational service to submit confidential URLs. Public operators should configure HTTPS, publish their hosting provider's data practices, and maintain protected database backups.</p>
+{% endblock %}

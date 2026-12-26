@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Awareness Center · Phishing URL Detection System{% endblock %}
+{% block page_heading %}Security awareness{% endblock %}
+{% block content %}
+<section class="page-intro compact-intro">
+    <div>
+        <p class="eyebrow">PRACTICAL DEFENSE / EVERYDAY HABITS</p>
+        <h2>Pause. Verify. <span>Then act.</span></h2>
+        <p>A few careful habits make it easier to recognize suspicious requests and protect your accounts.</p>
+    </div>
+    <div class="awareness-shield" aria-hidden="true">
+        <svg viewBox="0 0 80 80"><path d="M40 7 68 19v19c0 19-11 31-28 39C23 69 12 57 12 38V19L40 7Z"/><path d="m28 40 8 8 17-18"/></svg>
+    </div>
+</section>
+
+<section class="awareness-grid">
+    <article class="panel tip-detail-card"><span class="tip-number">01</span><h3>Inspect the whole domain</h3><p>Read the hostname carefully, especially the part immediately before the final domain suffix. Look for misspellings, extra words, or characters that imitate a familiar brand.</p><div class="tip-takeaway">A familiar name inside a URL path does not make it the real organization’s domain.</div></article>
+    <article class="panel tip-detail-card"><span class="tip-number">02</span><h3>Resist pressure and urgency</h3><p>Messages that threaten account closure, unexpected charges, or lost access try to rush decisions. Pause and verify the request using a trusted route.</p><div class="tip-takeaway">Contact the organization through a number or website you already know.</div></article>
+    <article class="panel tip-detail-card"><span class="tip-number">03</span><h3>Navigate independently</h3><p>For banking, email, or shopping accounts, use a bookmark or type the known address yourself rather than following an unexpected message link.</p><div class="tip-takeaway">HTTPS encrypts a connection but does not prove a site is legitimate.</div></article>
+    <article class="panel tip-detail-card"><span class="tip-number">04</span><h3>Protect passwords and sign-in codes</h3><p>Never share a password or one-time verification code in response to a message or phone call. A legitimate support team should not ask you to disclose it.</p><div class="tip-takeaway">Use a password manager and unique passwords for important accounts.</div></article>
+    <article class="panel tip-detail-card"><span class="tip-number">05</span><h3>Handle attachments carefully</h3><p>Unexpected files and QR codes can lead to unsafe content. Confirm the sender and context before opening an attachment or scanning a code.</p><div class="tip-takeaway">This app reads QR text locally and does not open its destination.</div></article>
+    <article class="panel tip-detail-card"><span class="tip-number">06</span><h3>Report suspicious messages</h3><p>Use your school or organization’s established reporting process. Avoid forwarding suspicious links to others as a warning.</p><div class="tip-takeaway">If you entered credentials, change them through the official site and tell the account owner.</div></article>
+</section>
+
+<section class="panel awareness-explainer">
+    <p class="eyebrow">KNOW THE COMMON PATTERNS</p>
+    <h3>What is phishing?</h3>
+    <p>Phishing is a deceptive message or site designed to persuade someone to reveal information, send money, or install unsafe content. It can arrive by email, text message, social media, phone call, or a QR code.</p>
+    <h3>How a phishing site can work</h3>
+    <p>A criminal may copy the look of a familiar sign-in page and send a misleading link. The copied page can ask for a password, payment detail, or one-time code and pass that information to the criminal. This URL checker does not load website pages, so it cannot inspect page content or confirm whether a site behaves this way.</p>
+    <div class="phishing-types">
+        <article><h4>Email and credential theft</h4><p>A message imitates a trusted service and asks you to sign in or reset an account.</p></article>
+        <article><h4>Smishing and messaging apps</h4><p>A text or chat message uses urgency, delivery notices, or account warnings to encourage a tap.</p></article>
+        <article><h4>QR-code phishing</h4><p>A printed or shared code disguises a destination. Preview the decoded address and verify its source.</p></article>
+        <article><h4>Impersonation and payment fraud</h4><p>A person pretends to be a colleague, institution, or support agent and pressures you to transfer funds or disclose a code.</p></article>
+    </div>
+</section>
+
+<section class="awareness-footer-card">
+    <div><p class="eyebrow">NEED TO CHECK A LINK?</p><h3>Analyze the URL as text, without visiting it.</h3></div>
+    <a class="primary-button" href="{{ url_for('scanner') }}">Open URL scanner <span aria-hidden="true">→</span></a>
+</section>
+{% endblock %}

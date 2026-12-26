@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Threat Intelligence · Phishing URL Detection Platform{% endblock %}
+{% block page_heading %}Threat intelligence{% endblock %}
+{% block content %}
+<section class="page-intro"><div><p class="eyebrow">OPTIONAL EXTERNAL REPUTATION LOOKUP</p><h2>Local first. <span>External only by choice.</span></h2><p>The core scanner works without any third-party service. VirusTotal can be enabled by the deployment owner for an additional lookup.</p></div><span class="status-pill {{ 'status-safe-looking' if configured else 'status-suspicious' }}">{{ 'CONFIGURED' if configured else 'NOT CONFIGURED' }}</span></section>
+<div class="threat-grid">
+    <section class="panel threat-card"><p class="eyebrow">WHAT HAPPENS</p><h3>{% if configured %}VirusTotal lookup is available{% else %}Local scanning remains available{% endif %}</h3>
+        {% if configured %}<p>When you choose the external lookup on one of your saved scan details and confirm consent, the app requests an existing VirusTotal report. It does not submit a new URL for scanning.</p><p>Only the stored URL (which may have sensitive query values redacted) is sent, along with the API key in a server-side request header.</p>
+        {% else %}<p>No VirusTotal API key is configured, so no external URL lookup is active. The app does not invent reputation results and continues to provide local rule-based analysis.</p><p>The deployment owner can set <code>VIRUSTOTAL_API_KEY</code> as a server environment variable. Never place the key in browser code or commit it to source control.</p>{% endif %}
+    </section>
+    <aside class="panel threat-warning"><p class="eyebrow">PRIVACY &amp; ACCURACY</p><h3>External checks disclose a URL.</h3><ul><li>A URL is sent only after a separate per-scan consent action.</li><li>External services may retain submitted or queried URL information under their own terms.</li><li>An absent report does not mean a URL is safe.</li><li>Vendor results can be incomplete, delayed, or wrong.</li></ul><a href="{{ url_for('privacy') }}">Review privacy details →</a></aside>
+</div>
+{% endblock %}

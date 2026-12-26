@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Phishing URL Detection Platform{% endblock %}
+{% block page_heading %}Phishing URL Detection Platform{% endblock %}
+{% block content %}
+<section class="home-hero">
+    <div class="home-hero-copy">
+        <p class="eyebrow">PRIVACY-FIRST LINK AWARENESS</p>
+        <h2>Pause before you click.<br><span>Understand the link.</span></h2>
+        <p>Inspect a URL's visible structure with clear, explainable checks. Your submitted address is analyzed as text; this platform never opens it.</p>
+        <form class="home-scan-form" action="{{ url_for('analyze') }}" method="post" data-loading-label="Analyzing locally…">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <label class="visually-hidden" for="home-url">Website address to analyze</label>
+            <input id="home-url" name="url" type="text" inputmode="url" maxlength="2048" placeholder="Paste a website URL to inspect" required>
+            <button class="primary-button" type="submit">Scan URL <span aria-hidden="true">→</span></button>
+        </form>
+        <div class="hero-trust"><span><span class="live-dot"></span> Local analysis</span><span>Three clear categories</span><span>No automatic URL visits</span></div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+        <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+        <div class="hero-shield">
+            <svg viewBox="0 0 120 120"><path d="M60 10 101 27v27c0 27-16 45-41 57C35 99 19 81 19 54V27L60 10Z"/><path d="m42 60 12 12 26-29"/></svg>
+        </div>
+        <span class="hero-chip chip-top">URL STRUCTURE</span><span class="hero-chip chip-bottom">HUMAN-CLEAR FINDINGS</span>
+    </div>
+</section>
+
+<section class="home-section">
+    <div class="home-section-heading"><p class="eyebrow">BUILT FOR CAREFUL DECISIONS</p><h3>Useful signals. Honest limitations.</h3><p>Understand why an address may deserve a closer look without mistaking a quick check for a guarantee.</p></div>
+    <div class="feature-grid">
+        <article class="feature-card"><span class="feature-number">01</span><h4>Explainable URL checks</h4><p>See signals such as HTTP, suspicious words, unusual length, IP hosts, the @ symbol, and nested subdomains.</p><a href="{{ url_for('scanner') }}">Explore the scanner →</a></article>
+        <article class="feature-card"><span class="feature-number">02</span><h4>Private browser history</h4><p>Your scan records are associated with a random browser session and are not listed to other visitors.</p><a href="{{ url_for('privacy') }}">Read the privacy policy →</a></article>
+        <article class="feature-card"><span class="feature-number">03</span><h4>Useful reports and QR checks</h4><p>Review and download your reports, or decode a QR image locally without visiting its destination.</p><a href="{{ url_for('qr_scanner') }}">Open QR scanner →</a></article>
+    </div>
+</section>
+
+<section class="home-how panel">
+    <div><p class="eyebrow">HOW IT WORKS</p><h3>Three steps. No website visit.</h3><p>The app validates the address, checks its text against simple rules, then presents a category with reasons and practical recommendations.</p></div>
+    <ol class="how-steps"><li><strong>Submit text</strong><span>Paste a URL or decode one from a QR image.</span></li><li><strong>Review signals</strong><span>The existing local rules inspect URL structure only.</span></li><li><strong>Choose carefully</strong><span>Verify important links independently; results can be wrong.</span></li></ol>
+</section>
+
+<section class="home-awareness">
+    <div><p class="eyebrow">SECURITY AWARENESS</p><h3>When in doubt, navigate independently.</h3><p>Do not use an unexpected message link to sign in. Open the organization's known app or type its address yourself.</p></div>
+    <a class="secondary-button" href="{{ url_for('awareness') }}">Read safety guidance <span aria-hidden="true">→</span></a>
+</section>
+{% endblock %}

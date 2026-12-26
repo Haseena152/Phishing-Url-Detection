@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}PDF Reports · Phishing URL Detection Platform{% endblock %}
+{% block page_heading %}Your PDF reports{% endblock %}
+{% block content %}
+<section class="page-intro compact-intro"><div><p class="eyebrow">PRIVATE SCAN RECORDS</p><h2>Reports for <span>your browser.</span></h2><p>Download a printable report for any scan saved in this browser session.</p></div><a class="primary-button" href="{{ url_for('scanner') }}">Start a scan</a></section>
+{% if scans %}
+<section class="panel reports-panel"><div class="history-toolbar"><div><h3>Available reports</h3><p>{{ total }} saved report{% if total != 1 %}s{% endif %}</p></div></div>
+    <div class="table-scroll"><table class="history-table"><thead><tr><th scope="col">Date and time</th><th scope="col">Analyzed address</th><th scope="col">Category</th><th scope="col">Report</th></tr></thead><tbody>
+    {% for scan in scans %}<tr><td class="history-date">{{ scan.scanned_at }}</td><td class="history-url">{{ scan.url }}</td><td><span class="status-pill status-{{ scan.status|lower|replace(' ', '-') }}">{{ scan.status }}</span></td><td><a class="table-action" href="{{ url_for('download_report', scan_id=scan.id) }}">Download PDF</a></td></tr>{% endfor %}
+    </tbody></table></div>
+    {% if page_count > 1 %}<nav class="pagination" aria-label="Report pages">{% if page > 1 %}<a class="secondary-button" href="{{ url_for('reports', page=page-1) }}">Previous</a>{% endif %}<span>Page {{ page }} of {{ page_count }}</span>{% if page < page_count %}<a class="secondary-button" href="{{ url_for('reports', page=page+1) }}">Next</a>{% endif %}</nav>{% endif %}
+</section>
+{% else %}
+<section class="panel empty-state"><span class="empty-icon" aria-hidden="true">▤</span><h3>No reports yet</h3><p>After you analyze a URL, its downloadable report will be listed here.</p><a class="primary-button" href="{{ url_for('scanner') }}">Analyze a URL</a></section>
+{% endif %}
+{% endblock %}

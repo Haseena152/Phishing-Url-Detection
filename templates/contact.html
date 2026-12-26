@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Contact &amp; Feedback · Phishing URL Detection Platform{% endblock %}
+{% block page_heading %}Contact and feedback{% endblock %}
+{% block content %}
+<section class="page-intro"><div><p class="eyebrow">PROJECT SUPPORT</p><h2>Questions or feedback?<br><span>Keep private data private.</span></h2><p>This educational project does not collect contact details or provide emergency incident response.</p></div></section>
+<section class="panel contact-card">
+    <div class="panel-icon blue-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></div>
+    <div><h3>Contact the project maintainer</h3>
+        {% if contact_email %}<p>Send project questions or suggestions to the configured maintainer address. Do not include passwords, one-time codes, private URLs, or other sensitive information.</p><a class="primary-button" href="mailto:{{ contact_email }}">Email the maintainer</a>
+        {% else %}<p>A contact address has not been configured for this deployment. The app intentionally does not store feedback messages or collect personal details. The deployment owner can set <code>CONTACT_EMAIL</code> to publish a support address.</p>{% endif %}
+    </div>
+</section>
+{% endblock %}
